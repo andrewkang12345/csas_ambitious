@@ -38,7 +38,7 @@ The app itself runs on `127.0.0.1:8000` behind `nginx` on port `80`.
 
 ## Notes
 
-- By default the app loads local holdout checkpoints from `holdouts/*/model/model.pt` or `holdouts/*/model_graphtf/model.pt`.
+- By default the app loads final GraphTF holdout checkpoints from `holdouts/*/model_graphtf/model.pt`.
 - Checkpoints are not committed to GitHub; download them from the Hugging Face links in the top-level `CHECKPOINTS_HF.md` if you need to run checkpoint-backed inference.
 - Override the model device with:
 
