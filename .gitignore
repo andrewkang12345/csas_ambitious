@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Generated training/scoring artifacts
+holdouts/
+logs/
+tmp/
+artifacts/
+experiments/
+old/
+bad_inverse_viz/
+/submission/
+inverse_current/
+inverse_rescued/
+inverse_full_length_current/
+rescue/current_fast/
+rescue/full_length_fast/
+rescue/full_length_smoke_fast/
+
+# Model/checkpoint artifacts. Store these on Hugging Face and link from README.
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+
+# Numeric arrays and temporary chunk outputs
+*.npy
+*.npz
+*.parquet
+*.feather
+*.parts/
+stones_with_estimates.chunk*.csv
+
+# Logs
+*.log
+
+# Quarto render/cache outputs
+poster/submission/.quarto/
+
+# OS/editor
+.DS_Store
+*.swp

@@ -1,0 +1,157 @@
+---
+title: "Imagining the Intended Shot: Separating Decision-Making from Execution in Curling"
+format:
+  poster-typst:
+    size: "48x36"
+    poster-authors: "Andrew Kang, Priya Narasimhan"
+    departments: "Carnegie Mellon University"
+    institution-logo: "./images/cmu-logo.png"
+    footer-text: "Physics-grounded curling analysis poster draft"
+    footer-url: "Paper basis: curling_csas.pdf"
+    footer-emails: "Artifacts: code + reports + interactive demo"
+    footer-color: "f7e6ea"
+    keywords: ["Curling", "xScore", "Inverse Physics", "Monte Carlo", "Decision Analysis"]
+    num-columns: 3
+    univ-logo-scale: 38
+    univ-logo-column-size: 6
+    title-column-size: 24
+    title-font-size: 42
+    authors-font-size: 24
+    footer-url-font-size: 18
+    footer-text-font-size: 24
+---
+
+# Motivation
+
+- Coaches need to separate three questions:
+  decision quality, execution quality, and risk.
+- Human points and task labels entangle all three.
+- We want shot-level evaluation in expected points, not coarse retrospective grading.
+
+**Novelty**
+
+- Counterfactual shot evaluation with machine learning, forward simulation, and inverse throw reconstruction.
+- Prior curling work emphasizes simulation and finding the optimal black-box strategy.
+- This work emphasizes human evaluation, explainability, and transferable coaching insight.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Motivation Figure**
+
+Pre-shot board, observed shot, and counterfactual alternatives from the same state.
+:::
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Curling Terminology**
+
+- **Draw**: a shot meant to stop at a chosen spot.
+- **Guard**: a stone placed to block access to another stone or path.
+- **Takeout**: a shot meant to remove another stone.
+- **Button**: the exact center of the house.
+- **House**: the scoring rings around the button.
+- **Hog line**: the line a thrown stone must cross to stay in play.
+:::
+
+# Methods
+
+## Architecture
+
+- **xScore**: graph transformer value model.
+- Inputs: stone locations, pairwise geometry, unoccluded angular span, throw order, hammer, other context.
+- Output: expected end score differential.
+- **Local Monte Carlo**: search around the observed throw from the observed pre-throw state.
+- **Global Monte Carlo**: search over feasible throws from the same pre-throw state.
+- **Forward simulator**: JAX physics rollout.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Architecture Diagram**
+
+Observed state -> inverse solver -> simulator -> local/global search -> xScore -> metrics.
+:::
+
+## Dataset Augmentation
+
+- Inverse solution estimates:
+  spin, angle, speed, release offset.
+- Feature engineering for xScore:
+  pairwise distances, unoccluded angular span, reachability / scorability cues.
+- Flip augmentation exploits horizontal symmetry of curling sheets.
+- Search requires explicit noise models:
+  local around inferred throws, global across feasible throws.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Dataset / Features Figure**
+
+Inverse throw reconstruction, engineered features, flip augmentation, local/global noise.
+:::
+
+## Shot Analysis
+
+- Shot-level outputs:
+  observed value, execution surplus, decision surplus, risk.
+- Player summaries emphasize rankings for:
+  naive value surplus, execution value surplus, decision value surplus, risk.
+- Goal:
+  separate easy successful shots from difficult well-executed shots and strong decisions.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Shot Analysis Figure**
+
+One example shot plus one player-ranking panel.
+:::
+
+# Results
+
+- xScore gives a common value scale across board states.
+- Local search estimates intended-plan quality and execution fragility.
+- Global search estimates decision quality relative to alternatives.
+- Risk metrics identify stable versus knife-edge plans.
+- Rankings are more interpretable when split into naive, execution, decision, and risk components.
+
+**Final figure policy**
+
+- Use a small number of strong plots.
+- Prioritize:
+  one shot example, one ranking panel, one summary distribution.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Results Figure A**
+
+Representative shot breakdown with local/global neighborhoods.
+:::
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Results Figure B**
+
+Player or task summary for naive, execution, decision, and risk metrics.
+:::
+
+# Contributions and Limitations
+
+**Contributions**
+
+- Interpretable shot-analysis framework.
+- xScore + inverse reconstruction + forward simulation + counterfactual search.
+- Leaves behind code, models, reports, and a reusable workflow.
+
+**Limitations**
+
+1. **Value**
+   historical-average value, not game-theoretic value;
+   more precise strategy would require a dynamic value model and RL / game-theoretic play.
+   State-value variance can also be larger for lead players, which can falsely suggest those are the
+   hardest shots. That pattern may come either from the value model failing to learn enough signal
+   for earlier shots, or from later-shot variance being conditional on previous shots already having
+   been relatively high quality.
+1. **Noise**
+   local noise currently adapted from Michael Bowling's work;
+   global noise is still heuristic and should be better calibrated.
+
+::: {.block fill="luma(235)" inset="12pt" radius="10pt"}
+**Placeholder: Contributions / Limitations Figure**
+
+Artifacts left behind plus roadmap for value-model and noise-model improvements.
+:::
+
+![Interactive mixed-doubles demo QR code](./images/public_url_qr.png){width="30%"}
+
+Demo URL: `https://thin-adults-fix.loca.lt`

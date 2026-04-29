@@ -1,0 +1,16 @@
+variant,metric,metric_label,n_shots,pearson_r,spearman_rho
+graphtf,global_excess,Global excess (player_ranking_all),21824,0.28358494765569214,0.36679011918820703
+graphtf,execution_value_local,Local mean diff (player_ranking_mc / mean),21824,0.2667197041424024,0.3300982567657474
+graphtf,decision_value,Decision value,21824,0.19853355343890985,0.2593090068655133
+graphtf,execution_value_p90_local,Local p90 diff,21824,0.24823433868456432,0.1576101123102798
+graphtf,execution_percentile_local_pct,Local execution percentile,21824,0.13076672293529204,0.14295708172045243
+graphtf_v1bowling,global_excess,Global excess (player_ranking_all),21824,0.28358494765569214,0.36679011918820703
+graphtf_v1bowling,decision_value,Decision value,21824,0.22340586483471425,0.2930279481652891
+graphtf_v1bowling,execution_value_local,Local mean diff (player_ranking_mc / mean),21824,0.23571359434829228,0.29196568632356834
+graphtf_v1bowling,execution_percentile_local_pct,Local execution percentile,21824,0.07700082024962586,0.10281071297400417
+graphtf_v1bowling,execution_value_p90_local,Local p90 diff,21824,0.20116754137698925,0.09327177224864405
+settf,global_excess,Global excess (player_ranking_all),21824,0.3104674168582355,0.40635876509452096
+settf,execution_value_local,Local mean diff (player_ranking_mc / mean),21824,0.2833935396343217,0.3621246566931966
+settf,decision_value,Decision value,21824,0.22583776376579967,0.29971150160379606
+settf,execution_value_p90_local,Local p90 diff,21824,0.24476567824906767,0.1644349612145401
+settf,execution_percentile_local_pct,Local execution percentile,21824,0.15616439301909102,0.1614429568409235
