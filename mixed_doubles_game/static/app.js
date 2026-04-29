@@ -66,10 +66,22 @@ const GUIDE_PHYSICS = {
 
 function resizeCanvasForAuthenticScale() {
   const dpr = window.devicePixelRatio || 1;
-  const cssWidth = canvas.clientWidth || 900;
   const worldW = SHEET.maxY - SHEET.minY;
   const worldH = SHEET.maxX - SHEET.minX;
-  const cssHeight = Math.round(cssWidth * (worldH / worldW));
+  const aspect = worldH / worldW;
+  const parent = canvas.parentElement;
+  const parentStyle = parent ? window.getComputedStyle(parent) : null;
+  const padX = parentStyle ? parseFloat(parentStyle.paddingLeft) + parseFloat(parentStyle.paddingRight) : 0;
+  const padY = parentStyle ? parseFloat(parentStyle.paddingTop) + parseFloat(parentStyle.paddingBottom) : 0;
+  const maxWidth = Math.max(320, (parent?.clientWidth || 900) - padX);
+  const maxHeight = Math.max(420, (parent?.clientHeight || 0) - padY);
+  let cssWidth = maxWidth;
+  let cssHeight = Math.round(cssWidth * aspect);
+  if (window.matchMedia("(min-width: 1100px)").matches && cssHeight > maxHeight) {
+    cssHeight = Math.round(maxHeight);
+    cssWidth = Math.round(cssHeight / aspect);
+  }
+  canvas.style.width = `${cssWidth}px`;
   canvas.style.height = `${cssHeight}px`;
   canvas.width = Math.round(cssWidth * dpr);
   canvas.height = Math.round(cssHeight * dpr);
